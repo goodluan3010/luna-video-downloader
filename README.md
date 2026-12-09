@@ -35,6 +35,15 @@ Tệp MP4 được lưu trong `Downloads/Luna Download` và có thể xem bằng
 
 Nhấn giữ tên video hoặc dòng link ở bên trái mục trong hàng đợi. **Sao chép link** và **Mở link video** dùng link gốc đã thêm. **Xóa khỏi hàng đợi** gỡ mục khi lượt tải đã dừng hoặc chưa chạy và giữ lại tệp đã lưu.
 
+## Góp ý / Feedback
+
+Bạn muốn Luna Download nâng cấp gì? Hãy gửi đề xuất hoặc báo lỗi trên GitHub.
+
+How could we make Luna Download better? Share your ideas or report a bug on GitHub.
+
+- [Đề xuất tính năng / Request a feature](https://github.com/goodluan3010/luna-video-downloader/issues/new?title=Feature%20request%3A%20)
+- [Báo lỗi / Report a bug](https://github.com/goodluan3010/luna-video-downloader/issues/new?title=Bug%3A%20)
+
 ## Build
 
 - JDK 17 trở lên, Gradle 8.13 và Android SDK Platform 35.
