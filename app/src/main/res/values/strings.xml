@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Luna Download</string>
+    <string name="copyright_notice">© 2026 Luân Huỳnh</string>
+    <color name="luna_icon_green">#056043</color>
+    <style name="Theme.Luna" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#0C1411</item>
+        <item name="android:colorAccent">#78E6AC</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:statusBarColor">#0C1411</item>
+        <item name="android:navigationBarColor">#0C1411</item>
+    </style>
+</resources>

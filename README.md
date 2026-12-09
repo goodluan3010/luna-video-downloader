@@ -1,0 +1,26 @@
+# Luna Download – Android Video Downloader
+
+Ứng dụng Android tải video công khai trực tiếp trên thiết bị. Dán link hoặc chọn Luna Download từ menu **Chia sẻ**, bấm **Thêm vào hàng đợi**, rồi bấm **Tải hàng đợi**. App xử lý từng video theo thứ tự thêm. Có thể thêm link trong lúc đang tải. Lượt bị lỗi có nút **Thử lại** để đưa trở lại hàng đợi.
+
+Tệp MP4 được lưu trong `Downloads/Luna Download` và có thể xem bằng **Mở video** hoặc **Mở thư mục chứa**. Hàng đợi được giữ khi đóng app.
+
+Nhấn giữ tên video hoặc dòng link ở bên trái mục trong hàng đợi. **Sao chép link** và **Mở link video** dùng link gốc đã thêm. **Xóa khỏi hàng đợi** gỡ mục khi lượt tải đã dừng hoặc chưa chạy và giữ lại tệp đã lưu.
+
+[Tải APK và xem các bản cập nhật](https://github.com/goodluan3010/luna-video-downloader/releases)
+
+## Build
+
+- JDK 17 trở lên, Gradle 8.13 và Android SDK Platform 35.
+- Đặt `ANDROID_HOME` tới Android SDK, sau đó chạy `gradle :app:assembleDebug`.
+- Thêm `-PlunaAbi=arm64-v8a` để tạo APK nhỏ hơn cho điện thoại Android ARM 64-bit.
+- Bản thử yêu cầu Android 10 trở lên. Bộ tải và bộ ghép video chạy trực tiếp trên thiết bị.
+
+## Mã nguồn và giấy phép
+
+© 2026 Luân Huỳnh. [Facebook của Luân Huỳnh](https://www.facebook.com/luan.minh.735/)
+
+Mã nguồn trong dự án này được cung cấp theo GPL-3.0 khi phân phối kèm ứng dụng. Văn bản giấy phép và thông báo thư viện nằm trong `app/src/main/assets/licenses`.
+
+- [youtubedl-android 0.18.1](https://github.com/yausername/youtubedl-android/tree/0.18.1) cung cấp bộ tích hợp Android, Python, QuickJS và gói FFmpeg được đóng kèm.
+- [yt-dlp 2026.12.06](https://github.com/yt-dlp/yt-dlp/tree/2026.12.06) cung cấp bộ tải trong `app/src/main/res/raw/ytdlp`.
+- [FFmpeg](https://ffmpeg.org/) được cài và chạy cục bộ từ dependency của youtubedl-android.
