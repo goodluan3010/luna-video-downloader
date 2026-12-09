@@ -1,6 +1,6 @@
 # Luna Download – Android Video Downloader
 
-<a href="https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.9/Luna-Download-0.1.9-arm64.apk"><kbd>⬇ Tải APK / Download APK v0.1.9 · ARM64</kbd></a> · [APK đa kiến trúc / Universal APK](https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.9/Luna-Download-0.1.9-Android.apk) · [Releases](https://github.com/goodluan3010/luna-video-downloader/releases)
+<a href="https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.10/Luna-Download-0.1.10-arm64.apk"><kbd>⬇ Tải APK / Download APK v0.1.10 · ARM64</kbd></a> · [APK đa kiến trúc / Universal APK](https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.10/Luna-Download-0.1.10-Android.apk) · [Releases](https://github.com/goodluan3010/luna-video-downloader/releases)
 
 ## Cài trên Android 10 trở lên
 
@@ -16,13 +16,15 @@
 
 **Quick start** — Tap **🇻🇳 VI** at the top of the app and choose **🇬🇧 English**. Paste a public video link, tap **Add to queue**, then **Start downloads**. MP4 files are saved to `Downloads/Luna Download`.
 
-Ở cuối app, bấm **Kiểm tra cập nhật** để xem phiên bản mới trên GitHub và tải APK phù hợp. Tap **Check for updates** at the bottom of the app to find a newer GitHub release and download the APK for your device.
+[Hướng dẫn chi tiết / Detailed guide](docs/huong-dan.md) · [Video hướng dẫn / Video walkthrough](https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.10/Luna-Download-huong-dan.mp4)
+
+Mở menu **⋮** ở góc trên để **Kiểm tra cập nhật**, **Ủng hộ** hoặc **Góp ý**. Open **⋮** in the top corner for **Check for updates**, **Support**, and **Feedback**.
 
 <img src="docs/luna-download-android.png" alt="Giao diện Luna Download với ô nhập link và hàng đợi tải video" width="360">
 
 ## Ủng hộ Luna Download / Support this project
 
-Bấm **Ủng hộ** ở cuối app để xem mã QR và sao chép email PayPal. Tap **Support** at the bottom of the app to view the QR code and copy the PayPal email.
+Chọn **⋮ → Ủng hộ** để xem mã QR và sao chép email PayPal. Choose **⋮ → Support** to view the QR code and copy the PayPal email.
 
 - **Chuyển khoản Việt Nam / Vietnam bank transfer** · NCB · `190004403669` · **HUYNH NGUYEN MINH LUAN**
 - **PayPal** · `khngoc92@gmail.com`
@@ -30,6 +32,8 @@ Bấm **Ủng hộ** ở cuối app để xem mã QR và sao chép email PayPal.
 <img src="docs/luna-support-vietqr.png" alt="Mã VietQR NCB để ủng hộ Luna Download / NCB VietQR to support Luna Download" width="260">
 
 ## Sử dụng
+
+App nhận link video lẻ từ YouTube, TikTok, Facebook Reels, Instagram Reels, Douyin, X (Twitter), Dailymotion và Bilibili. Một số video Douyin có thể bị giới hạn truy cập.
 
 Ứng dụng Android tải video công khai trực tiếp trên thiết bị. Dán link hoặc chọn Luna Download từ menu **Chia sẻ**, bấm **Thêm vào hàng đợi**, rồi bấm **Tải hàng đợi**. App xử lý từng video theo thứ tự thêm. Có thể thêm link trong lúc đang tải. Lượt bị lỗi có nút **Thử lại** để đưa trở lại hàng đợi.
 
@@ -45,7 +49,7 @@ Bạn muốn Luna Download nâng cấp gì? Hãy gửi đề xuất hoặc báo 
 
 How could we make Luna Download better? Share your ideas or report a bug on GitHub.
 
-Nút **Góp ý / Feedback** ở cuối app mở trang GitHub Issues.
+Chọn **⋮ → Góp ý / Feedback** để mở GitHub Issues.
 
 - [Đề xuất tính năng / Request a feature](https://github.com/goodluan3010/luna-video-downloader/issues/new?title=Feature%20request%3A%20)
 - [Báo lỗi / Report a bug](https://github.com/goodluan3010/luna-video-downloader/issues/new?title=Bug%3A%20)

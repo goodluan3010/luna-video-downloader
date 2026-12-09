@@ -12,6 +12,10 @@ record SourceLink(String url, String platform) {
     private static final Set<String> TIKTOK = Set.of("tiktok.com", "www.tiktok.com", "m.tiktok.com", "vm.tiktok.com", "vt.tiktok.com");
     private static final Set<String> FACEBOOK = Set.of("facebook.com", "www.facebook.com", "m.facebook.com", "fb.watch", "web.facebook.com", "fb.com", "www.fb.com");
     private static final Set<String> INSTAGRAM = Set.of("instagram.com", "www.instagram.com", "m.instagram.com");
+    private static final Set<String> DOUYIN = Set.of("douyin.com", "www.douyin.com", "v.douyin.com", "m.douyin.com", "www.iesdouyin.com", "m.iesdouyin.com");
+    private static final Set<String> X = Set.of("x.com", "www.x.com", "mobile.x.com", "twitter.com", "www.twitter.com", "mobile.twitter.com");
+    private static final Set<String> DAILYMOTION = Set.of("dailymotion.com", "www.dailymotion.com", "m.dailymotion.com", "dai.ly");
+    private static final Set<String> BILIBILI = Set.of("bilibili.com", "www.bilibili.com", "m.bilibili.com");
 
     boolean needsFacebookRedirect() {
         if (!platform.equals("Facebook")) return false;
@@ -47,6 +51,18 @@ record SourceLink(String url, String platform) {
                 } else if (INSTAGRAM.contains(host)) {
                     if (!path.matches("/(?:[^/]+/)?(?:reel|reels|p|tv)/[A-Za-z0-9_-]+/?")) continue;
                     platform = "Instagram";
+                } else if (DOUYIN.contains(host)) {
+                    if (!path.matches(host.equals("v.douyin.com") ? "/[A-Za-z0-9_-]+/?" : "/(?:share/)?video/[0-9]+/?")) continue;
+                    platform = "Douyin";
+                } else if (X.contains(host)) {
+                    if (!path.matches("/(?:(?:i/web|[A-Za-z0-9_]+)/status|statuses)/[0-9]+(?:/video/[0-9]+)?/?")) continue;
+                    platform = "X";
+                } else if (DAILYMOTION.contains(host)) {
+                    if (!path.matches(host.equals("dai.ly") ? "/[A-Za-z0-9]+/?" : "/(?:embed/)?video/[A-Za-z0-9]+(?:_[^/]+)?/?")) continue;
+                    platform = "Dailymotion";
+                } else if (BILIBILI.contains(host)) {
+                    if (!path.matches("/video/(?:BV[0-9A-Za-z]+|av[0-9]+)/?")) continue;
+                    platform = "Bilibili";
                 } else {
                     continue;
                 }

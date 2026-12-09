@@ -1,6 +1,7 @@
 <resources>
     <string name="support">Support</string>
     <string name="feedback">Feedback</string>
+    <string name="more_options">App options</string>
     <string name="check_updates">Check for updates</string>
     <string name="checking_updates">Checking…</string>
     <string name="update_available">Update available</string>
@@ -31,7 +32,9 @@
     <string name="queue_running">Downloading</string>
     <string name="queue_saved">Saved</string>
     <string name="clipboard_empty">No link in the clipboard.</string>
-    <string name="invalid_link">Enter a valid YouTube, TikTok, Facebook, or Instagram video link.</string>
+    <string name="invalid_link">Enter a valid video link from a supported platform.</string>
+    <string name="error_douyin_link">Could not open the Douyin share link. Try the direct link to the public video.</string>
+    <string name="error_douyin_access">Douyin is restricting access to this video. Try again later or use another public video link.</string>
     <string name="duplicate_link">This link is already in the queue.</string>
     <string name="folder_fallback">Find your files in Downloads/Luna Download.</string>
     <string name="player_fallback">The video is saved in Downloads/Luna Download.</string>

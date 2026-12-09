@@ -107,7 +107,7 @@ public final class DownloadService extends Service {
         SourceLink link = item.link();
         File staging = null;
         try {
-            SourceLink target = FacebookShareLink.resolve(link);
+            SourceLink target = DouyinLink.resolve(FacebookShareLink.resolve(link));
             staging = Files.createTempDirectory(getCacheDir().toPath(), "luna-transfer-").toFile();
             YoutubeDL.getInstance().init(this);
             FFmpeg.getInstance().init(this);
@@ -209,6 +209,9 @@ public final class DownloadService extends Service {
     private static DownloadIssue friendly(Exception error, SourceLink link) {
         if (error instanceof DownloadIssue.Failure known) return known.issue;
         String details = String.valueOf(error.getMessage()).toLowerCase(Locale.ROOT);
+        if (link.platform().equals("Douyin") && (details.contains("fresh cookies") || details.contains("403"))) {
+            return DownloadIssue.DOUYIN_ACCESS;
+        }
         if (link.platform().equals("Instagram") && details.contains("empty media response")) return DownloadIssue.INSTAGRAM_EMPTY;
         if (details.contains("no space left") || details.contains("enospc")) return DownloadIssue.DISK_FULL;
         if (details.contains("403") || details.contains("429")) return DownloadIssue.RATE_LIMITED;

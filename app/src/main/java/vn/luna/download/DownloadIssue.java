@@ -9,6 +9,8 @@ enum DownloadIssue {
     OPEN_DESTINATION(R.string.error_open_destination, "Không mở được thư mục tải xuống."),
     SAVE_FILE(R.string.error_save_file, "Android không lưu được video."),
     FACEBOOK_SHARE(R.string.error_facebook_share, "Không mở được link chia sẻ Facebook. Hãy thử link trực tiếp của Reel công khai."),
+    DOUYIN_LINK(R.string.error_douyin_link, ""),
+    DOUYIN_ACCESS(R.string.error_douyin_access, ""),
     INSTAGRAM_EMPTY(R.string.error_instagram_empty, "Instagram chưa trả dữ liệu video. Hãy kiểm tra Reel có xem được khi chưa đăng nhập."),
     DISK_FULL(R.string.error_disk_full, "Điện thoại không còn đủ chỗ trống."),
     RATE_LIMITED(R.string.error_rate_limited, "Máy chủ tạm giới hạn lượt tải. Hãy thử lại sau."),
@@ -29,7 +31,7 @@ enum DownloadIssue {
     static DownloadIssue fromSavedFailure(String code, String message) {
         for (DownloadIssue issue : values()) {
             if (issue != NONE && ((!code.isEmpty() && issue.name().equals(code))
-                    || (code.isEmpty() && issue.legacyMessage.equals(message)))) return issue;
+                    || (code.isEmpty() && !message.isEmpty() && issue.legacyMessage.equals(message)))) return issue;
         }
         return GENERAL;
     }

@@ -3,6 +3,8 @@
     <string name="copyright_notice" translatable="false">© 2026 Luân Huỳnh</string>
     <string name="support">Ủng hộ</string>
     <string name="feedback">Góp ý</string>
+    <string name="more_options">Tùy chọn ứng dụng</string>
+    <string name="supported_platforms" translatable="false">YouTube · TikTok · Facebook · Instagram · Douyin · X · Dailymotion · Bilibili</string>
     <string name="check_updates">Kiểm tra cập nhật</string>
     <string name="checking_updates">Đang kiểm tra…</string>
     <string name="update_available">Có bản cập nhật</string>
@@ -33,7 +35,9 @@
     <string name="queue_running">Đang tải</string>
     <string name="queue_saved">Đã lưu</string>
     <string name="clipboard_empty">Chưa có link trong bộ nhớ tạm.</string>
-    <string name="invalid_link">Cần link video YouTube, TikTok, Facebook hoặc Instagram hợp lệ.</string>
+    <string name="invalid_link">Hãy nhập link video hợp lệ từ một nền tảng được hỗ trợ.</string>
+    <string name="error_douyin_link">Không mở được link chia sẻ Douyin. Hãy thử link trực tiếp của video công khai.</string>
+    <string name="error_douyin_access">Douyin đang giới hạn truy cập video này. Hãy thử lại sau hoặc dùng link video công khai khác.</string>
     <string name="duplicate_link">Link này đã có trong hàng đợi.</string>
     <string name="folder_fallback">Xem tệp trong Downloads/Luna Download.</string>
     <string name="player_fallback">Video đã lưu trong Downloads/Luna Download.</string>

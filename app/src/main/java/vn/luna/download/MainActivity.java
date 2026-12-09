@@ -56,6 +56,7 @@ public final class MainActivity extends Activity {
     private static final int PICK_VIDEO = 1;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final ExecutorService updateWorker = Executors.newSingleThreadExecutor();
+    private boolean checkingUpdates;
     private EditText link;
     private Button download;
     private Button paste;
@@ -103,8 +104,8 @@ public final class MainActivity extends Activity {
         ImageView logo = new ImageView(this);
         logo.setImageResource(R.drawable.luna_logo);
         logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        header.addView(logo, new LinearLayout.LayoutParams(dp(48), dp(48)));
-        TextView title = label(getString(R.string.app_name), 23, INK);
+        header.addView(logo, new LinearLayout.LayoutParams(dp(40), dp(40)));
+        TextView title = label(getString(R.string.app_name), 20, INK);
         title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(0, -2, 1);
         titleParams.setMarginStart(dp(10));
@@ -115,8 +116,15 @@ public final class MainActivity extends Activity {
         languages.setContentDescription(getString(R.string.language_picker) + " · " + language.title);
         languages.setOnClickListener(this::showLanguageMenu);
         header.addView(languages, new LinearLayout.LayoutParams(-2, dp(44)));
+        Button more = smallButton("⋮");
+        more.setTextSize(24);
+        more.setPadding(0, 0, 0, 0);
+        more.setContentDescription(getString(R.string.more_options));
+        more.setOnClickListener(this::showAppMenu);
+        LinearLayout.LayoutParams moreParams = new LinearLayout.LayoutParams(dp(44), dp(44));
+        moreParams.setMarginStart(dp(6));
+        header.addView(more, moreParams);
         add(page, header, 0);
-        add(page, label("YouTube · TikTok · Facebook · Instagram", 13, MUTED), 12);
 
         LinearLayout card = column();
         card.setPadding(dp(16), dp(16), dp(16), dp(16));
@@ -137,6 +145,7 @@ public final class MainActivity extends Activity {
         link.setPadding(dp(12), dp(10), dp(12), dp(10));
         link.setBackground(shape(BACKGROUND, 10));
         add(card, link, 9);
+        add(card, label(getString(R.string.supported_platforms), 12, MUTED), 8);
 
         LinearLayout actions = new LinearLayout(this);
         paste = button(getString(R.string.paste_link), false);
@@ -173,26 +182,9 @@ public final class MainActivity extends Activity {
         queueRows = column();
         add(queueCard, queueRows, 6);
 
-        LinearLayout footerActions = new LinearLayout(this);
-        footerActions.setGravity(Gravity.CENTER);
-        Button support = smallButton(getString(R.string.support));
-        support.setOnClickListener(view -> showSupport());
-        footerActions.addView(support, new LinearLayout.LayoutParams(-2, dp(44)));
-        Button feedback = smallButton(getString(R.string.feedback));
-        feedback.setOnClickListener(view -> openWebLink(FEEDBACK_URL));
-        LinearLayout.LayoutParams feedbackParams = new LinearLayout.LayoutParams(-2, dp(44));
-        feedbackParams.setMarginStart(dp(8));
-        footerActions.addView(feedback, feedbackParams);
-        add(page, footerActions, 12);
-
-        Button update = smallButton(getString(R.string.check_updates));
-        update.setOnClickListener(view -> checkUpdates(update));
-        LinearLayout.LayoutParams updateParams = new LinearLayout.LayoutParams(-2, dp(44));
-        updateParams.gravity = Gravity.CENTER_HORIZONTAL;
-        updateParams.topMargin = dp(8);
-        page.addView(update, updateParams);
-
         Button author = smallButton(getString(R.string.copyright_notice) + " · Facebook");
+        author.setBackgroundTintList(ColorStateList.valueOf(Color.TRANSPARENT));
+        author.setTextColor(MUTED);
         author.setOnClickListener(view -> openWebLink(AUTHOR_FACEBOOK));
         LinearLayout.LayoutParams authorParams = new LinearLayout.LayoutParams(-2, dp(44));
         authorParams.gravity = Gravity.CENTER_HORIZONTAL;
@@ -208,9 +200,27 @@ public final class MainActivity extends Activity {
         page.requestFocus();
     }
 
-    private void checkUpdates(Button button) {
-        button.setEnabled(false);
-        button.setText(R.string.checking_updates);
+    private void showAppMenu(View anchor) {
+        PopupMenu menu = new PopupMenu(this, anchor, Gravity.END);
+        menu.getMenu().add(checkingUpdates ? R.string.checking_updates : R.string.check_updates)
+                .setEnabled(!checkingUpdates).setOnMenuItemClickListener(item -> {
+                    checkUpdates();
+                    return true;
+                });
+        menu.getMenu().add(R.string.support).setOnMenuItemClickListener(item -> {
+            showSupport();
+            return true;
+        });
+        menu.getMenu().add(R.string.feedback).setOnMenuItemClickListener(item -> {
+            openWebLink(FEEDBACK_URL);
+            return true;
+        });
+        menu.show();
+    }
+
+    private void checkUpdates() {
+        checkingUpdates = true;
+        Toast.makeText(this, R.string.checking_updates, Toast.LENGTH_SHORT).show();
         boolean arm64 = Build.SUPPORTED_ABIS.length > 0 && "arm64-v8a".equals(Build.SUPPORTED_ABIS[0]);
         updateWorker.execute(() -> {
             GitHubUpdates.Update update;
@@ -218,12 +228,14 @@ public final class MainActivity extends Activity {
                 update = GitHubUpdates.check(BuildConfig.VERSION_NAME, arm64);
             } catch (IOException | JSONException error) {
                 runOnUiThread(() -> {
-                    if (resetUpdateButton(button)) Toast.makeText(this, R.string.update_failed, Toast.LENGTH_LONG).show();
+                    checkingUpdates = false;
+                    if (!isFinishing() && !isDestroyed()) Toast.makeText(this, R.string.update_failed, Toast.LENGTH_LONG).show();
                 });
                 return;
             }
             runOnUiThread(() -> {
-                if (!resetUpdateButton(button)) return;
+                checkingUpdates = false;
+                if (isFinishing() || isDestroyed()) return;
                 if (update == null) {
                     new AlertDialog.Builder(this)
                             .setTitle(R.string.check_updates)
@@ -235,13 +247,6 @@ public final class MainActivity extends Activity {
                 showUpdate(update);
             });
         });
-    }
-
-    private boolean resetUpdateButton(Button button) {
-        if (isFinishing() || isDestroyed()) return false;
-        button.setEnabled(true);
-        button.setText(R.string.check_updates);
-        return true;
     }
 
     private void showUpdate(GitHubUpdates.Update update) {
