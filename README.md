@@ -1,6 +1,6 @@
 # Luna Download – Android Video Downloader
 
-<a href="https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.7/Luna-Download-0.1.7-arm64.apk"><kbd>⬇ Tải APK / Download APK v0.1.7 · ARM64</kbd></a> · [APK đa kiến trúc / Universal APK](https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.7/Luna-Download-0.1.7-Android.apk) · [Releases](https://github.com/goodluan3010/luna-video-downloader/releases)
+<a href="https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.8/Luna-Download-0.1.8-arm64.apk"><kbd>⬇ Tải APK / Download APK v0.1.8 · ARM64</kbd></a> · [APK đa kiến trúc / Universal APK](https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.8/Luna-Download-0.1.8-Android.apk) · [Releases](https://github.com/goodluan3010/luna-video-downloader/releases)
 
 ## Cài trên Android 10 trở lên
 
@@ -15,6 +15,8 @@
 3. Go back to the APK installer and tap **Install**. [Google's installation guide](https://support.google.com/pixelphone/answer/7391672?hl=en)
 
 **Quick start** — Tap **🇻🇳 VI** at the top of the app and choose **🇬🇧 English**. Paste a public video link, tap **Add to queue**, then **Start downloads**. MP4 files are saved to `Downloads/Luna Download`.
+
+Ở cuối app, bấm **Kiểm tra cập nhật** để xem phiên bản mới trên GitHub và tải APK phù hợp. Tap **Check for updates** at the bottom of the app to find a newer GitHub release and download the APK for your device.
 
 <img src="docs/luna-download-android.png" alt="Giao diện Luna Download với ô nhập link và hàng đợi tải video" width="360">
 

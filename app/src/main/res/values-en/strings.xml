@@ -1,6 +1,15 @@
 <resources>
     <string name="support">Support</string>
     <string name="feedback">Feedback</string>
+    <string name="check_updates">Check for updates</string>
+    <string name="checking_updates">Checking…</string>
+    <string name="update_available">Update available</string>
+    <string name="update_versions">Installed v%1$s\nNew version v%2$s</string>
+    <string name="update_latest">You have the latest version (v%1$s).</string>
+    <string name="update_missing_apk">The new release does not have an APK for this device.</string>
+    <string name="update_failed">Could not check for updates. Please try again.</string>
+    <string name="update_download">Download APK</string>
+    <string name="update_view_release">View release</string>
     <string name="support_bank">NCB · Vietnam bank transfer</string>
     <string name="support_qr">NCB VietQR to support Luna Download</string>
     <string name="support_bank_account">Account number · %1$s</string>

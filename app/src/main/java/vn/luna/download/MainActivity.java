@@ -35,7 +35,12 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import org.json.JSONException;
+
+import java.io.IOException;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public final class MainActivity extends Activity {
     private static final String AUTHOR_FACEBOOK = "https://www.facebook.com/luan.minh.735/";
@@ -50,6 +55,7 @@ public final class MainActivity extends Activity {
     private static final int GREEN = Color.rgb(116, 236, 155);
     private static final int PICK_VIDEO = 1;
     private final Handler handler = new Handler(Looper.getMainLooper());
+    private final ExecutorService updateWorker = Executors.newSingleThreadExecutor();
     private EditText link;
     private Button download;
     private Button paste;
@@ -181,6 +187,13 @@ public final class MainActivity extends Activity {
         footerActions.addView(feedback, feedbackParams);
         add(page, footerActions, 12);
 
+        Button update = smallButton(getString(R.string.check_updates));
+        update.setOnClickListener(view -> checkUpdates(update));
+        LinearLayout.LayoutParams updateParams = new LinearLayout.LayoutParams(-2, dp(44));
+        updateParams.gravity = Gravity.CENTER_HORIZONTAL;
+        updateParams.topMargin = dp(8);
+        page.addView(update, updateParams);
+
         Button author = smallButton(getString(R.string.copyright_notice) + " · Facebook");
         author.setOnClickListener(view -> openWebLink(AUTHOR_FACEBOOK));
         LinearLayout.LayoutParams authorParams = new LinearLayout.LayoutParams(-2, dp(44));
@@ -199,6 +212,57 @@ public final class MainActivity extends Activity {
         else link.setText(savedInstanceState.getString("link", ""));
         page.requestFocus();
         render();
+    }
+
+    private void checkUpdates(Button button) {
+        button.setEnabled(false);
+        button.setText(R.string.checking_updates);
+        boolean arm64 = Build.SUPPORTED_ABIS.length > 0 && "arm64-v8a".equals(Build.SUPPORTED_ABIS[0]);
+        updateWorker.execute(() -> {
+            GitHubUpdates.Update update;
+            try {
+                update = GitHubUpdates.check(BuildConfig.VERSION_NAME, arm64);
+            } catch (IOException | JSONException error) {
+                runOnUiThread(() -> {
+                    if (resetUpdateButton(button)) Toast.makeText(this, R.string.update_failed, Toast.LENGTH_LONG).show();
+                });
+                return;
+            }
+            runOnUiThread(() -> {
+                if (!resetUpdateButton(button)) return;
+                if (update == null) {
+                    new AlertDialog.Builder(this)
+                            .setTitle(R.string.check_updates)
+                            .setMessage(getString(R.string.update_latest, BuildConfig.VERSION_NAME))
+                            .setPositiveButton(R.string.close, null)
+                            .show();
+                    return;
+                }
+                showUpdate(update);
+            });
+        });
+    }
+
+    private boolean resetUpdateButton(Button button) {
+        if (isFinishing() || isDestroyed()) return false;
+        button.setEnabled(true);
+        button.setText(R.string.check_updates);
+        return true;
+    }
+
+    private void showUpdate(GitHubUpdates.Update update) {
+        String versions = getString(R.string.update_versions, BuildConfig.VERSION_NAME, update.version());
+        AlertDialog.Builder dialog = new AlertDialog.Builder(this)
+                .setTitle(R.string.update_available)
+                .setNegativeButton(R.string.close, null);
+        if (update.apkUrl() == null) {
+            dialog.setMessage(versions + "\n\n" + getString(R.string.update_missing_apk))
+                    .setPositiveButton(R.string.update_view_release, (view, action) -> openWebLink(update.releaseUrl()));
+        } else {
+            dialog.setMessage(versions)
+                    .setPositiveButton(R.string.update_download, (view, action) -> openWebLink(update.apkUrl()));
+        }
+        dialog.show();
     }
 
     private void showSupport() {
@@ -465,6 +529,12 @@ public final class MainActivity extends Activity {
     protected void onPause() {
         handler.removeCallbacks(refresh);
         super.onPause();
+    }
+
+    @Override
+    protected void onDestroy() {
+        updateWorker.shutdownNow();
+        super.onDestroy();
     }
 
     @Override

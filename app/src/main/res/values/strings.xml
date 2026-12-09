@@ -3,6 +3,15 @@
     <string name="copyright_notice" translatable="false">© 2026 Luân Huỳnh</string>
     <string name="support">Ủng hộ</string>
     <string name="feedback">Góp ý</string>
+    <string name="check_updates">Kiểm tra cập nhật</string>
+    <string name="checking_updates">Đang kiểm tra…</string>
+    <string name="update_available">Có bản cập nhật</string>
+    <string name="update_versions">Đang dùng v%1$s\nBản mới v%2$s</string>
+    <string name="update_latest">Bạn đang dùng bản mới nhất (v%1$s).</string>
+    <string name="update_missing_apk">Bản mới chưa có APK phù hợp với thiết bị này.</string>
+    <string name="update_failed">Không kiểm tra được cập nhật. Hãy thử lại.</string>
+    <string name="update_download">Tải APK</string>
+    <string name="update_view_release">Xem bản phát hành</string>
     <string name="support_bank">NCB · Chuyển khoản Việt Nam</string>
     <string name="support_qr">Mã VietQR ngân hàng NCB để ủng hộ Luna Download</string>
     <string name="support_bank_account">Số tài khoản · %1$s</string>
