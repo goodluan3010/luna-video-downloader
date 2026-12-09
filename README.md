@@ -1,12 +1,14 @@
 # Luna Download – Android Video Downloader
 
+<a href="https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.5/Luna-Download-0.1.5-arm64.apk"><kbd>⬇ Tải APK v0.1.5 · Android 64-bit</kbd></a> · [APK đa kiến trúc](https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.5/Luna-Download-0.1.5-Android.apk) · [Các bản phát hành](https://github.com/goodluan3010/luna-video-downloader/releases)
+
+<img src="docs/luna-download-android.png" alt="Giao diện Luna Download với ô nhập link và hàng đợi tải video" width="360">
+
 Ứng dụng Android tải video công khai trực tiếp trên thiết bị. Dán link hoặc chọn Luna Download từ menu **Chia sẻ**, bấm **Thêm vào hàng đợi**, rồi bấm **Tải hàng đợi**. App xử lý từng video theo thứ tự thêm. Có thể thêm link trong lúc đang tải. Lượt bị lỗi có nút **Thử lại** để đưa trở lại hàng đợi.
 
 Tệp MP4 được lưu trong `Downloads/Luna Download` và có thể xem bằng **Mở video** hoặc **Mở thư mục chứa**. Hàng đợi được giữ khi đóng app.
 
 Nhấn giữ tên video hoặc dòng link ở bên trái mục trong hàng đợi. **Sao chép link** và **Mở link video** dùng link gốc đã thêm. **Xóa khỏi hàng đợi** gỡ mục khi lượt tải đã dừng hoặc chưa chạy và giữ lại tệp đã lưu.
-
-[Tải APK và xem các bản cập nhật](https://github.com/goodluan3010/luna-video-downloader/releases)
 
 ## Build
 
