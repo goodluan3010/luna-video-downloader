@@ -129,5 +129,6 @@ final class DownloadQueue {
         }
         preferences.edit().putString("items", array.toString()).apply();
         snapshot = Collections.unmodifiableList(new ArrayList<>(items));
+        DownloadChanges.publish();
     }
 }

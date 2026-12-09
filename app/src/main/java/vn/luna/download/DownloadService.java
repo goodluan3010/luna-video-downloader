@@ -47,15 +47,21 @@ public final class DownloadService extends Service {
         return state;
     }
 
+    private static void setState(Progress progress) {
+        if (progress.equals(state)) return;
+        state = progress;
+        DownloadChanges.publish();
+    }
+
     static boolean begin(Context context) {
         if (state.running() || !DownloadQueue.get(context).hasWaiting()) return false;
-        state = new Progress(true, -1, "", R.string.status_starting);
+        setState(new Progress(true, -1, "", R.string.status_starting));
         try {
             Intent intent = new Intent(context, DownloadService.class);
             context.startForegroundService(intent);
             return true;
         } catch (RuntimeException error) {
-            state = new Progress(false, -1, "", R.string.status_start_failed);
+            setState(new Progress(false, -1, "", R.string.status_start_failed));
             return false;
         }
     }
@@ -93,7 +99,7 @@ public final class DownloadService extends Service {
     }
 
     private void update(Progress progress) {
-        state = progress;
+        setState(progress);
         getSystemService(NotificationManager.class).notify(NOTIFICATION_ID, notification(progress, true));
     }
 
@@ -235,7 +241,7 @@ public final class DownloadService extends Service {
         getSystemService(NotificationManager.class).notify(RESULT_ID, notification(done, false));
         started = false;
         stopSelf();
-        state = new Progress(false, -1, "", 0);
+        setState(new Progress(false, -1, "", 0));
     }
 
     @Override
@@ -250,7 +256,7 @@ public final class DownloadService extends Service {
             active = null;
             YoutubeDL.getInstance().destroyProcessById(interrupted.id());
             queue.requeue(interrupted);
-            state = new Progress(false, -1, "", R.string.status_paused);
+            setState(new Progress(false, -1, "", R.string.status_paused));
         }
         worker.shutdownNow();
         super.onDestroy();

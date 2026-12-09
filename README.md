@@ -1,6 +1,6 @@
 # Luna Download – Android Video Downloader
 
-<a href="https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.8/Luna-Download-0.1.8-arm64.apk"><kbd>⬇ Tải APK / Download APK v0.1.8 · ARM64</kbd></a> · [APK đa kiến trúc / Universal APK](https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.8/Luna-Download-0.1.8-Android.apk) · [Releases](https://github.com/goodluan3010/luna-video-downloader/releases)
+<a href="https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.9/Luna-Download-0.1.9-arm64.apk"><kbd>⬇ Tải APK / Download APK v0.1.9 · ARM64</kbd></a> · [APK đa kiến trúc / Universal APK](https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.9/Luna-Download-0.1.9-Android.apk) · [Releases](https://github.com/goodluan3010/luna-video-downloader/releases)
 
 ## Cài trên Android 10 trở lên
 

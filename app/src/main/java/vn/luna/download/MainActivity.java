@@ -66,12 +66,10 @@ public final class MainActivity extends Activity {
     private DownloadQueue queue;
     private List<DownloadQueue.Item> displayedItems;
     private DownloadService.Progress displayed;
-    private final Runnable refresh = new Runnable() {
-        @Override
-        public void run() {
-            render();
-            handler.postDelayed(this, 400);
-        }
+    private final Runnable renderTask = this::render;
+    private final Runnable onDownloadChange = () -> {
+        handler.removeCallbacks(renderTask);
+        handler.post(renderTask);
     };
 
     @Override
@@ -203,15 +201,11 @@ public final class MainActivity extends Activity {
 
         paste.setOnClickListener(view -> pasteLink());
         addToQueue.setOnClickListener(view -> enqueue());
-        download.setOnClickListener(view -> {
-            DownloadService.begin(this);
-            render();
-        });
+        download.setOnClickListener(view -> DownloadService.begin(this));
         folder.setOnClickListener(view -> openFolder());
         if (savedInstanceState == null) receiveLink(getIntent());
         else link.setText(savedInstanceState.getString("link", ""));
         page.requestFocus();
-        render();
     }
 
     private void checkUpdates(Button button) {
@@ -360,7 +354,6 @@ public final class MainActivity extends Activity {
         link.setError(null);
         link.setText("");
         getSystemService(android.view.inputmethod.InputMethodManager.class).hideSoftInputFromWindow(link.getWindowToken(), 0);
-        render();
     }
 
     private void openFolder() {
@@ -415,7 +408,6 @@ public final class MainActivity extends Activity {
         menu.getMenu().add(R.string.remove_from_queue).setEnabled(entry.status() != DownloadQueue.Status.RUNNING)
                 .setOnMenuItemClickListener(item -> {
                     queue.remove(entry);
-                    render();
                     return true;
                 });
         menu.show();
@@ -512,7 +504,6 @@ public final class MainActivity extends Activity {
                         case SAVED -> openVideo(Uri.parse(item.videoUri()));
                         default -> { }
                     }
-                    render();
                 });
             }
             add(queueRows, row, 6);
@@ -522,12 +513,14 @@ public final class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        handler.post(refresh);
+        DownloadChanges.subscribe(onDownloadChange);
+        render();
     }
 
     @Override
     protected void onPause() {
-        handler.removeCallbacks(refresh);
+        DownloadChanges.unsubscribe(onDownloadChange);
+        handler.removeCallbacks(renderTask);
         super.onPause();
     }
 
