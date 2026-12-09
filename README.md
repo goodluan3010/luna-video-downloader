@@ -1,6 +1,20 @@
 # Luna Download – Android Video Downloader
 
-<a href="https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.5/Luna-Download-0.1.5-arm64.apk"><kbd>⬇ Tải APK v0.1.5 · Android 64-bit</kbd></a> · [APK đa kiến trúc](https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.5/Luna-Download-0.1.5-Android.apk) · [Các bản phát hành](https://github.com/goodluan3010/luna-video-downloader/releases)
+<a href="https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.5/Luna-Download-0.1.5-arm64.apk"><kbd>⬇ Tải APK / Download APK v0.1.5 · ARM64</kbd></a> · [APK đa kiến trúc / Universal APK](https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.5/Luna-Download-0.1.5-Android.apk) · [Releases](https://github.com/goodluan3010/luna-video-downloader/releases)
+
+## Cài trên Android 10 trở lên
+
+1. Tải APK ở trên và mở tệp `.apk` trong **Tải xuống**.
+2. Nếu Android chặn cài từ nguồn này, bấm **Cài đặt** trên thông báo rồi bật **Cho phép từ nguồn này** cho ứng dụng đang mở tệp, chẳng hạn Chrome hoặc ứng dụng Tệp.
+3. Quay lại màn hình cài đặt APK và bấm **Cài đặt**.
+
+## Install on Android 10 or later
+
+1. Download the APK above and open the `.apk` file from **Downloads**.
+2. If Android blocks installs from that source, tap **Settings** in the prompt and turn on **Allow from this source** for the app opening the file, such as Chrome or Files.
+3. Go back to the APK installer and tap **Install**. [Google's installation guide](https://support.google.com/pixelphone/answer/7391672?hl=en)
+
+**Quick start** — Paste a public video link, tap **Thêm vào hàng đợi** (Add to queue), then **Tải hàng đợi** (Start downloads). MP4 files are saved to `Downloads/Luna Download`.
 
 <img src="docs/luna-download-android.png" alt="Giao diện Luna Download với ô nhập link và hàng đợi tải video" width="360">
 
