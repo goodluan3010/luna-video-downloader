@@ -8,7 +8,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.regex.Pattern;
 
 final class FacebookShareLink {
-    private static final String UNRESOLVED = "Không mở được link chia sẻ Facebook. Hãy thử link trực tiếp của Reel công khai.";
     private static final int MAX_HEAD_CHARS = 96 * 1024;
     private static final Pattern HEAD_TAG = Pattern.compile("<(?:link|meta)\\b[^>]*>", Pattern.CASE_INSENSITIVE);
 
@@ -24,10 +23,10 @@ final class FacebookShareLink {
             URI current = URI.create(link.url());
             SourceLink redirected = redirectTarget(current, "HEAD");
             if (redirected == null) redirected = redirectTarget(current, "GET");
-            if (redirected == null) throw new IOException(UNRESOLVED);
+            if (redirected == null) throw new DownloadIssue.Failure(DownloadIssue.FACEBOOK_SHARE);
             link = redirected;
         }
-        if (link.needsFacebookRedirect()) throw new IOException(UNRESOLVED);
+        if (link.needsFacebookRedirect()) throw new DownloadIssue.Failure(DownloadIssue.FACEBOOK_SHARE);
         String path = URI.create(link.url()).getPath();
         if (path.matches("/reel/[0-9]+/?")) {
             return new SourceLink("https://www.facebook.com" + path, "Facebook");

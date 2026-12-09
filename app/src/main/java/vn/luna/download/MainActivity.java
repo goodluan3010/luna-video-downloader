@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
@@ -63,6 +64,11 @@ public final class MainActivity extends Activity {
     };
 
     @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(AppLanguage.localize(base));
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         queue = DownloadQueue.get(this);
@@ -88,12 +94,18 @@ public final class MainActivity extends Activity {
         ImageView logo = new ImageView(this);
         logo.setImageResource(R.drawable.luna_logo);
         logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        header.addView(logo, new LinearLayout.LayoutParams(dp(54), dp(54)));
-        TextView title = label("Luna Download", 26, INK);
+        header.addView(logo, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        TextView title = label(getString(R.string.app_name), 23, INK);
         title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(-2, -2);
-        titleParams.setMarginStart(dp(12));
+        LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(0, -2, 1);
+        titleParams.setMarginStart(dp(10));
+        titleParams.setMarginEnd(dp(6));
         header.addView(title, titleParams);
+        AppLanguage language = AppLanguage.current(this);
+        Button languages = smallButton(language.badge + " ▾");
+        languages.setContentDescription(getString(R.string.language_picker) + " · " + language.title);
+        languages.setOnClickListener(this::showLanguageMenu);
+        header.addView(languages, new LinearLayout.LayoutParams(-2, dp(44)));
         add(page, header, 0);
         add(page, label("YouTube · TikTok · Facebook · Instagram", 13, MUTED), 12);
 
@@ -101,7 +113,7 @@ public final class MainActivity extends Activity {
         card.setPadding(dp(16), dp(16), dp(16), dp(16));
         card.setBackground(shape(PANEL, 18));
         add(page, card, 24);
-        TextView field = label("Link video", 15, INK);
+        TextView field = label(getString(R.string.video_link), 15, INK);
         field.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         add(card, field, 0);
         link = new EditText(this);
@@ -110,7 +122,7 @@ public final class MainActivity extends Activity {
         link.setTextColor(INK);
         link.setHintTextColor(MUTED);
         link.setTextSize(15);
-        link.setHint("Dán link video công khai");
+        link.setHint(R.string.link_hint);
         link.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         link.setSingleLine(true);
         link.setPadding(dp(12), dp(10), dp(12), dp(10));
@@ -118,8 +130,9 @@ public final class MainActivity extends Activity {
         add(card, link, 9);
 
         LinearLayout actions = new LinearLayout(this);
-        paste = button("Dán link", false);
-        Button addToQueue = button("Thêm vào hàng đợi", true);
+        paste = button(getString(R.string.paste_link), false);
+        paste.setPadding(dp(8), 0, dp(8), 0);
+        Button addToQueue = button(getString(R.string.add_to_queue), true);
         actions.addView(paste, new LinearLayout.LayoutParams(0, dp(50), 1));
         LinearLayout.LayoutParams downloadParams = new LinearLayout.LayoutParams(0, dp(50), 2);
         downloadParams.setMarginStart(dp(10));
@@ -132,13 +145,13 @@ public final class MainActivity extends Activity {
         add(page, queueCard, 14);
         LinearLayout queueHeader = new LinearLayout(this);
         queueHeader.setGravity(Gravity.CENTER_VERTICAL);
-        queueTitle = label("Hàng đợi", 16, INK);
+        queueTitle = label(getString(R.string.queue), 16, INK);
         queueTitle.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         queueHeader.addView(queueTitle, new LinearLayout.LayoutParams(0, -2, 1));
-        Button folder = smallButton("Mở thư mục chứa");
+        Button folder = smallButton(getString(R.string.open_folder));
         queueHeader.addView(folder, new LinearLayout.LayoutParams(-2, dp(44)));
         add(queueCard, queueHeader, 0);
-        download = button("Tải hàng đợi", true);
+        download = button(getString(R.string.download_queue), true);
         add(queueCard, download, 8);
         status = label("", 15, MUTED);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -171,11 +184,29 @@ public final class MainActivity extends Activity {
         render();
     }
 
+    private void showLanguageMenu(View anchor) {
+        PopupMenu menu = new PopupMenu(this, anchor);
+        AppLanguage selected = AppLanguage.current(this);
+        for (AppLanguage choice : AppLanguage.values()) {
+            menu.getMenu().add(1, choice.ordinal(), choice.ordinal(), choice.title)
+                    .setCheckable(true).setChecked(choice == selected)
+                    .setOnMenuItemClickListener(item -> {
+                        if (choice != selected) {
+                            choice.select(this);
+                            recreate();
+                        }
+                        return true;
+                    });
+        }
+        menu.getMenu().setGroupCheckable(1, true, true);
+        menu.show();
+    }
+
     private void pasteLink() {
         ClipboardManager clipboard = getSystemService(ClipboardManager.class);
         var clip = clipboard.getPrimaryClip();
         if (clip == null || clip.getItemCount() == 0) {
-            link.setError("Chưa có link trong bộ nhớ tạm.");
+            link.setError(getString(R.string.clipboard_empty));
             return;
         }
         CharSequence shared = clip.getItemAt(0).coerceToText(this);
@@ -198,11 +229,11 @@ public final class MainActivity extends Activity {
     private void enqueue() {
         SourceLink source = SourceLink.parse(link.getText().toString());
         if (source == null) {
-            link.setError("Cần link video YouTube, TikTok, Facebook hoặc Instagram hợp lệ.");
+            link.setError(getString(R.string.invalid_link));
             return;
         }
         if (!queue.add(source)) {
-            link.setError("Link này đã có trong hàng đợi.");
+            link.setError(getString(R.string.duplicate_link));
             return;
         }
         link.setError(null);
@@ -223,7 +254,7 @@ public final class MainActivity extends Activity {
                         .putExtra(DocumentsContract.EXTRA_INITIAL_URI, folder);
                 startActivityForResult(files, PICK_VIDEO);
             } catch (ActivityNotFoundException unavailable) {
-                Toast.makeText(this, "Xem tệp trong Downloads/Luna Download.", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, R.string.folder_fallback, Toast.LENGTH_LONG).show();
             }
         }
     }
@@ -241,25 +272,26 @@ public final class MainActivity extends Activity {
             startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(file, "video/mp4")
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
         } catch (ActivityNotFoundException | SecurityException error) {
-            Toast.makeText(this, "Video đã lưu trong Downloads/Luna Download.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.player_fallback, Toast.LENGTH_LONG).show();
         }
     }
 
     private void showLinkMenu(View anchor, DownloadQueue.Item entry) {
         SourceLink source = entry.link();
         PopupMenu menu = new PopupMenu(this, anchor);
-        menu.getMenu().add("Sao chép link").setOnMenuItemClickListener(item -> {
-            getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Link video", source.url()));
+        menu.getMenu().add(R.string.copy_link).setOnMenuItemClickListener(item -> {
+            getSystemService(ClipboardManager.class).setPrimaryClip(
+                    ClipData.newPlainText(getString(R.string.video_link), source.url()));
             if (Build.VERSION.SDK_INT < 33) {
-                Toast.makeText(this, "Đã sao chép link.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.copied_link, Toast.LENGTH_SHORT).show();
             }
             return true;
         });
-        menu.getMenu().add("Mở link video").setOnMenuItemClickListener(item -> {
+        menu.getMenu().add(R.string.open_link).setOnMenuItemClickListener(item -> {
             openWebLink(source.url());
             return true;
         });
-        menu.getMenu().add("Xóa khỏi hàng đợi").setEnabled(entry.status() != DownloadQueue.Status.RUNNING)
+        menu.getMenu().add(R.string.remove_from_queue).setEnabled(entry.status() != DownloadQueue.Status.RUNNING)
                 .setOnMenuItemClickListener(item -> {
                     queue.remove(entry);
                     render();
@@ -272,7 +304,7 @@ public final class MainActivity extends Activity {
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE));
         } catch (ActivityNotFoundException | SecurityException error) {
-            Toast.makeText(this, "Thiết bị chưa có ứng dụng để mở link này.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.browser_unavailable, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -284,8 +316,8 @@ public final class MainActivity extends Activity {
         boolean running = current.running();
         boolean determinate = current.percent() >= 0;
         download.setEnabled(!running && queue.hasWaiting());
-        download.setText(running ? "Đang tải hàng đợi…" : "Tải hàng đợi");
-        String text = current.message();
+        download.setText(running ? R.string.downloading_queue : R.string.download_queue);
+        String text = current.messageId() == 0 ? "" : getString(current.messageId());
         if (running && determinate) text += " " + current.percent() + "%";
         status.setText(text);
         status.setVisibility(text.isEmpty() ? View.GONE : View.VISIBLE);
@@ -299,10 +331,10 @@ public final class MainActivity extends Activity {
     }
 
     private void renderRows(List<DownloadQueue.Item> items) {
-        queueTitle.setText(items.isEmpty() ? "Hàng đợi" : "Hàng đợi (" + items.size() + ")");
+        queueTitle.setText(items.isEmpty() ? getString(R.string.queue) : getString(R.string.queue_count, items.size()));
         queueRows.removeAllViews();
         if (items.isEmpty()) {
-            add(queueRows, label("Chưa có video trong hàng đợi.", 13, MUTED), 4);
+            add(queueRows, label(getString(R.string.queue_empty), 13, MUTED), 4);
             return;
         }
         for (DownloadQueue.Item item : items) {
@@ -328,24 +360,24 @@ public final class MainActivity extends Activity {
                 public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo info) {
                     super.onInitializeAccessibilityNodeInfo(view, info);
                     info.addAction(new AccessibilityNodeInfo.AccessibilityAction(
-                            AccessibilityNodeInfo.ACTION_LONG_CLICK, "Tùy chọn link video"));
+                            AccessibilityNodeInfo.ACTION_LONG_CLICK, getString(R.string.link_options)));
                 }
             });
             add(copy, source, 2);
-            String detail = switch (item.status()) {
-                case WAITING -> "Chờ tải";
-                case RUNNING -> "Đang tải";
-                case SAVED -> "Đã lưu";
-                case FAILED -> item.message();
-            };
+            String detail = getString(switch (item.status()) {
+                case WAITING -> R.string.queue_waiting;
+                case RUNNING -> R.string.queue_running;
+                case SAVED -> R.string.queue_saved;
+                case FAILED -> item.issue().text;
+            });
             TextView sub = label(detail, 12, item.status() == DownloadQueue.Status.SAVED ? GREEN : MUTED);
             sub.setMaxLines(2);
             sub.setEllipsize(TextUtils.TruncateAt.END);
             add(copy, sub, 2);
             Button action = switch (item.status()) {
-                case WAITING -> smallButton("Xóa");
-                case SAVED -> smallButton("Mở video");
-                case FAILED -> smallButton("Thử lại");
+                case WAITING -> smallButton(getString(R.string.remove));
+                case SAVED -> smallButton(getString(R.string.open_video));
+                case FAILED -> smallButton(getString(R.string.retry));
                 case RUNNING -> null;
             };
             if (action != null) {

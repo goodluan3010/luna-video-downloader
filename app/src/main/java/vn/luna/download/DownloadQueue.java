@@ -16,7 +16,7 @@ import java.util.UUID;
 final class DownloadQueue {
     enum Status { WAITING, RUNNING, SAVED, FAILED }
 
-    record Item(String id, SourceLink link, Status status, String name, String message, String videoUri) {}
+    record Item(String id, SourceLink link, Status status, String name, DownloadIssue issue, String videoUri) {}
 
     private static DownloadQueue instance;
     private final SharedPreferences preferences;
@@ -43,8 +43,11 @@ final class DownloadQueue {
                     case "FAILED" -> Status.FAILED;
                     default -> Status.WAITING;
                 };
+                DownloadIssue issue = status == Status.FAILED
+                        ? DownloadIssue.fromSavedFailure(entry.optString("issue"), entry.optString("message"))
+                        : DownloadIssue.NONE;
                 items.add(new Item(entry.getString("id"), link, status, entry.optString("name"),
-                        entry.optString("message"), entry.optString("file")));
+                        issue, entry.optString("file")));
             }
         } catch (JSONException error) {
             android.util.Log.w("LunaDownload", "Could not read the full download queue");
@@ -62,7 +65,7 @@ final class DownloadQueue {
                 return false;
             }
         }
-        items.add(new Item(UUID.randomUUID().toString(), link, Status.WAITING, "", "", ""));
+        items.add(new Item(UUID.randomUUID().toString(), link, Status.WAITING, "", DownloadIssue.NONE, ""));
         save();
         return true;
     }
@@ -75,7 +78,7 @@ final class DownloadQueue {
         for (int index = 0; index < items.size(); index++) {
             Item item = items.get(index);
             if (item.status() == Status.WAITING) {
-                Item running = new Item(item.id(), item.link(), Status.RUNNING, "", "", "");
+                Item running = new Item(item.id(), item.link(), Status.RUNNING, "", DownloadIssue.NONE, "");
                 items.set(index, running);
                 save();
                 return running;
@@ -84,18 +87,18 @@ final class DownloadQueue {
         return null;
     }
 
-    synchronized void complete(Item active, Uri file, String name, String message) {
+    synchronized void complete(Item active, Uri file, String name, DownloadIssue issue) {
         Status status = file == null ? Status.FAILED : Status.SAVED;
-        replace(active.id(), Status.RUNNING, new Item(active.id(), active.link(), status, name, message,
+        replace(active.id(), Status.RUNNING, new Item(active.id(), active.link(), status, name, issue,
                 file == null ? "" : file.toString()));
     }
 
     synchronized void requeue(Item item) {
-        replace(item.id(), Status.RUNNING, new Item(item.id(), item.link(), Status.WAITING, "", "", ""));
+        replace(item.id(), Status.RUNNING, new Item(item.id(), item.link(), Status.WAITING, "", DownloadIssue.NONE, ""));
     }
 
     synchronized void retry(Item item) {
-        replace(item.id(), Status.FAILED, new Item(item.id(), item.link(), Status.WAITING, "", "", ""));
+        replace(item.id(), Status.FAILED, new Item(item.id(), item.link(), Status.WAITING, "", DownloadIssue.NONE, ""));
     }
 
     synchronized void remove(Item item) {
@@ -119,7 +122,7 @@ final class DownloadQueue {
             for (Item item : items) {
                 array.put(new JSONObject().put("id", item.id()).put("url", item.link().url())
                         .put("status", item.status().name()).put("name", item.name())
-                        .put("message", item.message()).put("file", item.videoUri()));
+                        .put("issue", item.issue().name()).put("file", item.videoUri()));
             }
         } catch (JSONException error) {
             throw new IllegalStateException("Cannot serialize download queue", error);

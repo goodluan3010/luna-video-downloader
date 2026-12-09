@@ -34,14 +34,14 @@ public final class DownloadService extends Service {
     private static final int NOTIFICATION_ID = 100;
     private static final int RESULT_ID = 101;
     static final String FOLDER = Environment.DIRECTORY_DOWNLOADS + "/Luna Download";
-    private static volatile Progress state = new Progress(false, -1, "", "");
+    private static volatile Progress state = new Progress(false, -1, "", 0);
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private boolean started;
     private DownloadQueue queue;
     private DownloadQueue.Item active;
 
-    record Progress(boolean running, int percent, String platform, String message) {}
-    private record Result(Uri file, String name, String message) {}
+    record Progress(boolean running, int percent, String platform, int messageId) {}
+    private record Result(Uri file, String name, DownloadIssue issue) {}
 
     static Progress state() {
         return state;
@@ -49,13 +49,13 @@ public final class DownloadService extends Service {
 
     static boolean begin(Context context) {
         if (state.running() || !DownloadQueue.get(context).hasWaiting()) return false;
-        state = new Progress(true, -1, "", "Đang mở hàng đợi…");
+        state = new Progress(true, -1, "", R.string.status_starting);
         try {
             Intent intent = new Intent(context, DownloadService.class);
             context.startForegroundService(intent);
             return true;
         } catch (RuntimeException error) {
-            state = new Progress(false, -1, "", "Không thể bắt đầu lượt tải. Hãy thử lại.");
+            state = new Progress(false, -1, "", R.string.status_start_failed);
             return false;
         }
     }
@@ -66,7 +66,8 @@ public final class DownloadService extends Service {
         started = true;
         queue = DownloadQueue.get(this);
         NotificationManager notifications = getSystemService(NotificationManager.class);
-        notifications.createNotificationChannel(new NotificationChannel(CHANNEL, "Tiến độ tải", NotificationManager.IMPORTANCE_LOW));
+        notifications.createNotificationChannel(new NotificationChannel(CHANNEL,
+                AppLanguage.localize(this).getString(R.string.notification_channel), NotificationManager.IMPORTANCE_LOW));
         notifications.cancel(RESULT_ID);
         startForeground(NOTIFICATION_ID, notification(state, true));
         runNext();
@@ -80,12 +81,12 @@ public final class DownloadService extends Service {
             return;
         }
         DownloadQueue.Item item = active;
-        update(new Progress(true, -1, item.link().platform(), "Đang đọc link…"));
+        update(new Progress(true, -1, item.link().platform(), R.string.status_reading));
         worker.execute(() -> {
             Result result = download(item);
             getMainExecutor().execute(() -> {
                 if (active != item) return;
-                queue.complete(item, result.file(), result.name(), result.message());
+                queue.complete(item, result.file(), result.name(), result.issue());
                 runNext();
             });
         });
@@ -126,7 +127,7 @@ public final class DownloadService extends Service {
                     int displayed = Math.min(99, (int) percent.floatValue());
                     if (last.getAndSet(displayed) != displayed) {
                         getMainExecutor().execute(() -> {
-                            if (active == item) update(new Progress(true, displayed, link.platform(), "Đang tải video…"));
+                            if (active == item) update(new Progress(true, displayed, link.platform(), R.string.status_downloading));
                         });
                     }
                 }
@@ -134,13 +135,13 @@ public final class DownloadService extends Service {
             });
             File[] outputs = staging.listFiles(file -> file.isFile() && file.getName().toLowerCase(Locale.ROOT).endsWith(".mp4"));
             if (outputs == null || outputs.length != 1 || !hasVideo(outputs[0])) {
-                throw new IOException("Không tìm thấy tệp MP4 hoàn chỉnh.");
+                throw new DownloadIssue.Failure(DownloadIssue.INCOMPLETE_MP4);
             }
             getMainExecutor().execute(() -> {
-                if (active == item) update(new Progress(true, -1, link.platform(), "Đang lưu video…"));
+                if (active == item) update(new Progress(true, -1, link.platform(), R.string.status_saving));
             });
             Uri saved = publish(outputs[0]);
-            return new Result(saved, outputs[0].getName(), "Đã lưu video");
+            return new Result(saved, outputs[0].getName(), DownloadIssue.NONE);
         } catch (Exception error) {
             Log.w("LunaDownload", "Transfer failed: " + error.getClass().getSimpleName());
             return new Result(null, "", friendly(error, link));
@@ -172,16 +173,16 @@ public final class DownloadService extends Service {
         details.put(MediaStore.Downloads.RELATIVE_PATH, FOLDER);
         details.put(MediaStore.Downloads.IS_PENDING, 1);
         Uri uri = resolver.insert(MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), details);
-        if (uri == null) throw new IOException("Android không tạo được tệp tải xuống.");
+        if (uri == null) throw new DownloadIssue.Failure(DownloadIssue.CREATE_FILE);
         boolean published = false;
         try {
             try (OutputStream stream = resolver.openOutputStream(uri, "w")) {
-                if (stream == null) throw new IOException("Không mở được thư mục tải xuống.");
+                if (stream == null) throw new DownloadIssue.Failure(DownloadIssue.OPEN_DESTINATION);
                 Files.copy(file.toPath(), stream);
             }
             ContentValues ready = new ContentValues();
             ready.put(MediaStore.Downloads.IS_PENDING, 0);
-            if (resolver.update(uri, ready, null, null) != 1) throw new IOException("Android không lưu được video.");
+            if (resolver.update(uri, ready, null, null) != 1) throw new DownloadIssue.Failure(DownloadIssue.SAVE_FILE);
             published = true;
             return uri;
         } finally {
@@ -199,21 +200,18 @@ public final class DownloadService extends Service {
         if (!file.delete()) Log.d("LunaDownload", "Could not release temporary file");
     }
 
-    private static String friendly(Exception error, SourceLink link) {
-        if (error instanceof IOException && error.getMessage() != null
-                && error.getMessage().matches("(?s)(Không |Android ).*")) return error.getMessage();
+    private static DownloadIssue friendly(Exception error, SourceLink link) {
+        if (error instanceof DownloadIssue.Failure known) return known.issue;
         String details = String.valueOf(error.getMessage()).toLowerCase(Locale.ROOT);
-        if (link.platform().equals("Instagram") && details.contains("empty media response")) {
-            return "Instagram chưa trả dữ liệu video. Hãy kiểm tra Reel có xem được khi chưa đăng nhập.";
-        }
-        if (details.contains("no space left") || details.contains("enospc")) return "Điện thoại không còn đủ chỗ trống.";
-        if (details.contains("403") || details.contains("429")) return "Máy chủ tạm giới hạn lượt tải. Hãy thử lại sau.";
+        if (link.platform().equals("Instagram") && details.contains("empty media response")) return DownloadIssue.INSTAGRAM_EMPTY;
+        if (details.contains("no space left") || details.contains("enospc")) return DownloadIssue.DISK_FULL;
+        if (details.contains("403") || details.contains("429")) return DownloadIssue.RATE_LIMITED;
         if (details.contains("private") || details.contains("login") || details.contains("sign in")
-                || details.contains("not available") || details.contains("unavailable video")) return "Video bị giới hạn hoặc yêu cầu đăng nhập.";
-        if (details.contains("timeout") || details.contains("timed out") || details.contains("network")) return "Kết nối bị gián đoạn. Hãy thử lại.";
-        if (details.contains("requested format")) return "Nguồn này hiện không cung cấp luồng MP4 phù hợp.";
-        if (details.contains("fragment")) return "Máy chủ chưa gửi đủ phân đoạn để tạo video.";
-        return "Không tải được video từ link này. Hãy thử link video công khai hoặc thử lại.";
+                || details.contains("not available") || details.contains("unavailable video")) return DownloadIssue.ACCESS_RESTRICTED;
+        if (details.contains("timeout") || details.contains("timed out") || details.contains("network")) return DownloadIssue.NETWORK;
+        if (details.contains("requested format")) return DownloadIssue.FORMAT;
+        if (details.contains("fragment")) return DownloadIssue.FRAGMENTS;
+        return DownloadIssue.GENERAL;
     }
 
     private Notification notification(Progress progress, boolean ongoing) {
@@ -223,7 +221,7 @@ public final class DownloadService extends Service {
         Notification.Builder builder = new Notification.Builder(this, CHANNEL)
                 .setSmallIcon(android.R.drawable.stat_sys_download)
                 .setContentTitle(ongoing && !progress.platform().isEmpty() ? "Luna Download · " + progress.platform() : "Luna Download")
-                .setContentText(progress.message())
+                .setContentText(progress.messageId() == 0 ? "" : AppLanguage.localize(this).getString(progress.messageId()))
                 .setContentIntent(action)
                 .setOnlyAlertOnce(true)
                 .setOngoing(ongoing);
@@ -233,11 +231,11 @@ public final class DownloadService extends Service {
 
     private void finish() {
         stopForeground(STOP_FOREGROUND_REMOVE);
-        Progress done = new Progress(false, -1, "", "Đã xử lý hết hàng đợi.");
+        Progress done = new Progress(false, -1, "", R.string.status_finished);
         getSystemService(NotificationManager.class).notify(RESULT_ID, notification(done, false));
         started = false;
         stopSelf();
-        state = new Progress(false, -1, "", "");
+        state = new Progress(false, -1, "", 0);
     }
 
     @Override
@@ -252,7 +250,7 @@ public final class DownloadService extends Service {
             active = null;
             YoutubeDL.getInstance().destroyProcessById(interrupted.id());
             queue.requeue(interrupted);
-            state = new Progress(false, -1, "", "Hàng đợi đã tạm dừng.");
+            state = new Progress(false, -1, "", R.string.status_paused);
         }
         worker.shutdownNow();
         super.onDestroy();

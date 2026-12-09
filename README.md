@@ -1,6 +1,6 @@
 # Luna Download – Android Video Downloader
 
-<a href="https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.5/Luna-Download-0.1.5-arm64.apk"><kbd>⬇ Tải APK / Download APK v0.1.5 · ARM64</kbd></a> · [APK đa kiến trúc / Universal APK](https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.5/Luna-Download-0.1.5-Android.apk) · [Releases](https://github.com/goodluan3010/luna-video-downloader/releases)
+<a href="https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.6/Luna-Download-0.1.6-arm64.apk"><kbd>⬇ Tải APK / Download APK v0.1.6 · ARM64</kbd></a> · [APK đa kiến trúc / Universal APK](https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.6/Luna-Download-0.1.6-Android.apk) · [Releases](https://github.com/goodluan3010/luna-video-downloader/releases)
 
 ## Cài trên Android 10 trở lên
 
@@ -14,11 +14,13 @@
 2. If Android blocks installs from that source, tap **Settings** in the prompt and turn on **Allow from this source** for the app opening the file, such as Chrome or Files.
 3. Go back to the APK installer and tap **Install**. [Google's installation guide](https://support.google.com/pixelphone/answer/7391672?hl=en)
 
-**Quick start** — Paste a public video link, tap **Thêm vào hàng đợi** (Add to queue), then **Tải hàng đợi** (Start downloads). MP4 files are saved to `Downloads/Luna Download`.
+**Quick start** — Tap **🇻🇳 VI** at the top of the app and choose **🇬🇧 English**. Paste a public video link, tap **Add to queue**, then **Start downloads**. MP4 files are saved to `Downloads/Luna Download`.
 
 <img src="docs/luna-download-android.png" alt="Giao diện Luna Download với ô nhập link và hàng đợi tải video" width="360">
 
 Ứng dụng Android tải video công khai trực tiếp trên thiết bị. Dán link hoặc chọn Luna Download từ menu **Chia sẻ**, bấm **Thêm vào hàng đợi**, rồi bấm **Tải hàng đợi**. App xử lý từng video theo thứ tự thêm. Có thể thêm link trong lúc đang tải. Lượt bị lỗi có nút **Thử lại** để đưa trở lại hàng đợi.
+
+Bấm lá cờ ở đầu app để đổi giữa **🇻🇳 Tiếng Việt** và **🇬🇧 English**.
 
 Tệp MP4 được lưu trong `Downloads/Luna Download` và có thể xem bằng **Mở video** hoặc **Mở thư mục chứa**. Hàng đợi được giữ khi đóng app.
 

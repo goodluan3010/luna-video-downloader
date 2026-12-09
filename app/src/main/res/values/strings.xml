@@ -1,6 +1,55 @@
 <resources>
-    <string name="app_name">Luna Download</string>
-    <string name="copyright_notice">© 2026 Luân Huỳnh</string>
+    <string name="app_name" translatable="false">Luna Download</string>
+    <string name="copyright_notice" translatable="false">© 2026 Luân Huỳnh</string>
+    <string name="language_picker">Đổi ngôn ngữ</string>
+    <string name="video_link">Link video</string>
+    <string name="link_hint">Dán link video công khai</string>
+    <string name="paste_link">Dán link</string>
+    <string name="add_to_queue">Thêm vào hàng đợi</string>
+    <string name="queue">Hàng đợi</string>
+    <string name="queue_count">Hàng đợi (%1$d)</string>
+    <string name="open_folder">Mở thư mục chứa</string>
+    <string name="download_queue">Tải hàng đợi</string>
+    <string name="downloading_queue">Đang tải hàng đợi…</string>
+    <string name="queue_empty">Chưa có video trong hàng đợi.</string>
+    <string name="queue_waiting">Chờ tải</string>
+    <string name="queue_running">Đang tải</string>
+    <string name="queue_saved">Đã lưu</string>
+    <string name="clipboard_empty">Chưa có link trong bộ nhớ tạm.</string>
+    <string name="invalid_link">Cần link video YouTube, TikTok, Facebook hoặc Instagram hợp lệ.</string>
+    <string name="duplicate_link">Link này đã có trong hàng đợi.</string>
+    <string name="folder_fallback">Xem tệp trong Downloads/Luna Download.</string>
+    <string name="player_fallback">Video đã lưu trong Downloads/Luna Download.</string>
+    <string name="copy_link">Sao chép link</string>
+    <string name="copied_link">Đã sao chép link.</string>
+    <string name="open_link">Mở link video</string>
+    <string name="remove_from_queue">Xóa khỏi hàng đợi</string>
+    <string name="link_options">Tùy chọn link video</string>
+    <string name="browser_unavailable">Thiết bị chưa có ứng dụng để mở link này.</string>
+    <string name="remove">Xóa</string>
+    <string name="open_video">Mở video</string>
+    <string name="retry">Thử lại</string>
+    <string name="status_starting">Đang mở hàng đợi…</string>
+    <string name="status_start_failed">Không thể bắt đầu lượt tải. Hãy thử lại.</string>
+    <string name="status_reading">Đang đọc link…</string>
+    <string name="status_downloading">Đang tải video…</string>
+    <string name="status_saving">Đang lưu video…</string>
+    <string name="status_finished">Đã xử lý hết hàng đợi.</string>
+    <string name="status_paused">Hàng đợi đã tạm dừng.</string>
+    <string name="notification_channel">Tiến độ tải</string>
+    <string name="error_incomplete_mp4">Không tìm thấy tệp MP4 hoàn chỉnh.</string>
+    <string name="error_create_file">Android không tạo được tệp tải xuống.</string>
+    <string name="error_open_destination">Không mở được thư mục tải xuống.</string>
+    <string name="error_save_file">Android không lưu được video.</string>
+    <string name="error_facebook_share">Không mở được link chia sẻ Facebook. Hãy thử link trực tiếp của Reel công khai.</string>
+    <string name="error_instagram_empty">Instagram chưa trả dữ liệu video. Hãy kiểm tra Reel có xem được khi chưa đăng nhập.</string>
+    <string name="error_disk_full">Điện thoại không còn đủ chỗ trống.</string>
+    <string name="error_rate_limited">Máy chủ tạm giới hạn lượt tải. Hãy thử lại sau.</string>
+    <string name="error_access_restricted">Video bị giới hạn hoặc yêu cầu đăng nhập.</string>
+    <string name="error_network">Kết nối bị gián đoạn. Hãy thử lại.</string>
+    <string name="error_format">Nguồn này hiện không cung cấp luồng MP4 phù hợp.</string>
+    <string name="error_fragments">Máy chủ chưa gửi đủ phân đoạn để tạo video.</string>
+    <string name="error_download_failed">Không tải được video từ link này. Hãy thử link video công khai hoặc thử lại.</string>
     <color name="luna_icon_green">#056043</color>
     <style name="Theme.Luna" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:fontFamily">sans</item>
