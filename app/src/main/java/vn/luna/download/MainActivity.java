@@ -1,6 +1,7 @@
 package vn.luna.download;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -38,6 +39,10 @@ import java.util.List;
 
 public final class MainActivity extends Activity {
     private static final String AUTHOR_FACEBOOK = "https://www.facebook.com/luan.minh.735/";
+    private static final String FEEDBACK_URL = "https://github.com/goodluan3010/luna-video-downloader/issues";
+    private static final String SUPPORT_ACCOUNT = "190004403669";
+    private static final String SUPPORT_HOLDER = "HUYNH NGUYEN MINH LUAN";
+    private static final String SUPPORT_PAYPAL = "khngoc92@gmail.com";
     private static final int BACKGROUND = Color.rgb(11, 23, 19);
     private static final int PANEL = Color.rgb(21, 40, 32);
     private static final int INK = Color.rgb(245, 252, 247);
@@ -164,11 +169,23 @@ public final class MainActivity extends Activity {
         queueRows = column();
         add(queueCard, queueRows, 6);
 
+        LinearLayout footerActions = new LinearLayout(this);
+        footerActions.setGravity(Gravity.CENTER);
+        Button support = smallButton(getString(R.string.support));
+        support.setOnClickListener(view -> showSupport());
+        footerActions.addView(support, new LinearLayout.LayoutParams(-2, dp(44)));
+        Button feedback = smallButton(getString(R.string.feedback));
+        feedback.setOnClickListener(view -> openWebLink(FEEDBACK_URL));
+        LinearLayout.LayoutParams feedbackParams = new LinearLayout.LayoutParams(-2, dp(44));
+        feedbackParams.setMarginStart(dp(8));
+        footerActions.addView(feedback, feedbackParams);
+        add(page, footerActions, 12);
+
         Button author = smallButton(getString(R.string.copyright_notice) + " · Facebook");
         author.setOnClickListener(view -> openWebLink(AUTHOR_FACEBOOK));
         LinearLayout.LayoutParams authorParams = new LinearLayout.LayoutParams(-2, dp(44));
         authorParams.gravity = Gravity.CENTER_HORIZONTAL;
-        authorParams.topMargin = dp(14);
+        authorParams.topMargin = dp(8);
         page.addView(author, authorParams);
 
         paste.setOnClickListener(view -> pasteLink());
@@ -182,6 +199,46 @@ public final class MainActivity extends Activity {
         else link.setText(savedInstanceState.getString("link", ""));
         page.requestFocus();
         render();
+    }
+
+    private void showSupport() {
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout content = column();
+        content.setPadding(dp(20), dp(10), dp(20), dp(12));
+        scroll.addView(content);
+
+        TextView bank = label(getString(R.string.support_bank), 15, INK);
+        bank.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        add(content, bank, 0);
+        add(content, label(getString(R.string.support_bank_account, SUPPORT_ACCOUNT), 13, MUTED), 6);
+        add(content, label(SUPPORT_HOLDER, 13, MUTED), 2);
+
+        ImageView qr = new ImageView(this);
+        qr.setImageResource(R.drawable.luna_support_vietqr);
+        qr.setContentDescription(getString(R.string.support_qr));
+        qr.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        LinearLayout.LayoutParams qrParams = new LinearLayout.LayoutParams(-1, dp(208));
+        qrParams.topMargin = dp(10);
+        content.addView(qr, qrParams);
+
+        TextView paypal = label("PayPal", 15, INK);
+        paypal.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        add(content, paypal, 14);
+        add(content, label(SUPPORT_PAYPAL, 14, MUTED), 4);
+        Button copyEmail = smallButton(getString(R.string.support_copy_paypal));
+        copyEmail.setOnClickListener(view -> {
+            getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("PayPal", SUPPORT_PAYPAL));
+            if (Build.VERSION.SDK_INT < 33) {
+                Toast.makeText(this, R.string.support_paypal_copied, Toast.LENGTH_SHORT).show();
+            }
+        });
+        content.addView(copyEmail, new LinearLayout.LayoutParams(-2, dp(44)));
+
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.support)
+                .setView(scroll)
+                .setPositiveButton(R.string.close, null)
+                .show();
     }
 
     private void showLanguageMenu(View anchor) {

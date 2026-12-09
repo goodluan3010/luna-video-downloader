@@ -1,6 +1,6 @@
 # Luna Download – Android Video Downloader
 
-<a href="https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.6/Luna-Download-0.1.6-arm64.apk"><kbd>⬇ Tải APK / Download APK v0.1.6 · ARM64</kbd></a> · [APK đa kiến trúc / Universal APK](https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.6/Luna-Download-0.1.6-Android.apk) · [Releases](https://github.com/goodluan3010/luna-video-downloader/releases)
+<a href="https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.7/Luna-Download-0.1.7-arm64.apk"><kbd>⬇ Tải APK / Download APK v0.1.7 · ARM64</kbd></a> · [APK đa kiến trúc / Universal APK](https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.7/Luna-Download-0.1.7-Android.apk) · [Releases](https://github.com/goodluan3010/luna-video-downloader/releases)
 
 ## Cài trên Android 10 trở lên
 
@@ -19,6 +19,8 @@
 <img src="docs/luna-download-android.png" alt="Giao diện Luna Download với ô nhập link và hàng đợi tải video" width="360">
 
 ## Ủng hộ Luna Download / Support this project
+
+Bấm **Ủng hộ** ở cuối app để xem mã QR và sao chép email PayPal. Tap **Support** at the bottom of the app to view the QR code and copy the PayPal email.
 
 - **Chuyển khoản Việt Nam / Vietnam bank transfer** · NCB · `190004403669` · **HUYNH NGUYEN MINH LUAN**
 - **PayPal** · `khngoc92@gmail.com`
@@ -40,6 +42,8 @@ Nhấn giữ tên video hoặc dòng link ở bên trái mục trong hàng đợ
 Bạn muốn Luna Download nâng cấp gì? Hãy gửi đề xuất hoặc báo lỗi trên GitHub.
 
 How could we make Luna Download better? Share your ideas or report a bug on GitHub.
+
+Nút **Góp ý / Feedback** ở cuối app mở trang GitHub Issues.
 
 - [Đề xuất tính năng / Request a feature](https://github.com/goodluan3010/luna-video-downloader/issues/new?title=Feature%20request%3A%20)
 - [Báo lỗi / Report a bug](https://github.com/goodluan3010/luna-video-downloader/issues/new?title=Bug%3A%20)

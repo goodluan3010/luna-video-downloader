@@ -1,4 +1,12 @@
 <resources>
+    <string name="support">Support</string>
+    <string name="feedback">Feedback</string>
+    <string name="support_bank">NCB · Vietnam bank transfer</string>
+    <string name="support_qr">NCB VietQR to support Luna Download</string>
+    <string name="support_bank_account">Account number · %1$s</string>
+    <string name="support_copy_paypal">Copy PayPal email</string>
+    <string name="support_paypal_copied">PayPal email copied.</string>
+    <string name="close">Close</string>
     <string name="language_picker">Change language</string>
     <string name="video_link">Video link</string>
     <string name="link_hint">Paste a public video link</string>

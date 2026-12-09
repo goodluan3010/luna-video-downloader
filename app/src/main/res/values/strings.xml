@@ -1,6 +1,14 @@
 <resources>
     <string name="app_name" translatable="false">Luna Download</string>
     <string name="copyright_notice" translatable="false">© 2026 Luân Huỳnh</string>
+    <string name="support">Ủng hộ</string>
+    <string name="feedback">Góp ý</string>
+    <string name="support_bank">NCB · Chuyển khoản Việt Nam</string>
+    <string name="support_qr">Mã VietQR ngân hàng NCB để ủng hộ Luna Download</string>
+    <string name="support_bank_account">Số tài khoản · %1$s</string>
+    <string name="support_copy_paypal">Sao chép email PayPal</string>
+    <string name="support_paypal_copied">Đã sao chép email PayPal.</string>
+    <string name="close">Đóng</string>
     <string name="language_picker">Đổi ngôn ngữ</string>
     <string name="video_link">Link video</string>
     <string name="link_hint">Dán link video công khai</string>
