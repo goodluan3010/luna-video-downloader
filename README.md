@@ -16,7 +16,13 @@
 
 **Quick start** — Tap **🇻🇳 VI** at the top of the app and choose **🇬🇧 English**. Paste a public video link, tap **Add to queue**, then **Start downloads**. MP4 files are saved to `Downloads/Luna Download`.
 
-[Hướng dẫn chi tiết / Detailed guide](docs/huong-dan.md) · [Video hướng dẫn / Video walkthrough](https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.10/Luna-Download-huong-dan.mp4)
+[Hướng dẫn chi tiết / Detailed guide](docs/huong-dan.md)
+
+## Video hướng dẫn / Video walkthrough
+
+https://github.com/user-attachments/assets/e36cf332-927e-4ac6-b234-9bcb1243cb6e
+
+[Tải MP4 / Download MP4](https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.10/Luna-Download-huong-dan.mp4)
 
 Mở menu **⋮** ở góc trên để **Kiểm tra cập nhật**, **Ủng hộ** hoặc **Góp ý**. Open **⋮** in the top corner for **Check for updates**, **Support**, and **Feedback**.
 

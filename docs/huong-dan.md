@@ -2,7 +2,9 @@
 
 [English quick guide](#english-quick-guide)
 
-[Video hướng dẫn / Video walkthrough](https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.10/Luna-Download-huong-dan.mp4)
+https://github.com/user-attachments/assets/e36cf332-927e-4ac6-b234-9bcb1243cb6e
+
+[Tải video hướng dẫn / Download walkthrough](https://github.com/goodluan3010/luna-video-downloader/releases/download/v0.1.10/Luna-Download-huong-dan.mp4)
 
 ## Cài hoặc cập nhật app
 
