@@ -18,6 +18,15 @@
 
 <img src="docs/luna-download-android.png" alt="Giao diện Luna Download với ô nhập link và hàng đợi tải video" width="360">
 
+## Ủng hộ Luna Download / Support this project
+
+- **Chuyển khoản Việt Nam / Vietnam bank transfer** · NCB · `190004403669` · **HUYNH NGUYEN MINH LUAN**
+- **PayPal** · `khngoc92@gmail.com`
+
+<img src="docs/luna-support-vietqr.png" alt="Mã VietQR NCB để ủng hộ Luna Download / NCB VietQR to support Luna Download" width="260">
+
+## Sử dụng
+
 Ứng dụng Android tải video công khai trực tiếp trên thiết bị. Dán link hoặc chọn Luna Download từ menu **Chia sẻ**, bấm **Thêm vào hàng đợi**, rồi bấm **Tải hàng đợi**. App xử lý từng video theo thứ tự thêm. Có thể thêm link trong lúc đang tải. Lượt bị lỗi có nút **Thử lại** để đưa trở lại hàng đợi.
 
 Bấm lá cờ ở đầu app để đổi giữa **🇻🇳 Tiếng Việt** và **🇬🇧 English**.
